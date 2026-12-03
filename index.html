@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>VARI BUSINESS</title>
+
+<style>
+:root {
+  --bg:#070b18;
+  --panel:#121b2d;
+  --green:#55f000;
+  --white:#f5f7fb;
+  --muted:#9ba8bd;
+  --line:#28344b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(#070b18,#0b1222);
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  padding-bottom:95px;
+}
+header{
+  padding:16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:#080d19;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.logo{
+  width:65px;height:65px;
+  object-fit:contain;
+  border-radius:50%;
+  border:2px solid var(--green);
+}
+.brand{font-size:21px;font-weight:850}
+.brand span{color:var(--green)}
+.sub{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:5px}
+main{padding:18px;max-width:780px;margin:auto}
+.section{display:none}
+.section.active{display:block}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:20px}
+.lead{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{
+  background:linear-gradient(145deg,#141e32,#0f1728);
+  border:1px solid #26334b;
+  border-radius:18px;
+  padding:17px;
+}
+.label{font-size:12px;color:var(--muted)}
+.value{font-size:24px;font-weight:800;margin-top:9px}
+.green{color:var(--green)}
+.nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#0a1020;
+  border-top:1px solid #28344a;
+  display:flex;
+  padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+}
+.nav button{
+  flex:1;min-width:0;border:0;background:none;
+  color:#94a2b9;font-size:10px;padding:8px 2px;
+}
+.nav b{display:block;font-size:18px;margin-bottom:4px}
+.nav button.active{color:var(--green)}
+button.action{
+  border:1px solid #39502b;background:#1a2a19;
+  color:var(--green);border-radius:11px;
+  padding:12px;font-weight:700;margin:7px 0;
+}
+input,select,textarea{
+  width:100%;padding:12px;border-radius:11px;
+  border:1px solid #2b3850;background:#080f1e;
+  color:white;margin:6px 0 12px;font-size:16px;
+}
+label{font-size:12px;color:var(--muted)}
+.entry{
+  padding:12px 0;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:10px;
+}
+.entry small{display:block;color:var(--muted);margin-top:5px}
+.empty{color:var(--muted);padding:12px 0}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img class="logo" src="logo.jpeg" alt="Logo VARI SOLUZIONI">
+  <div>
+    <div class="brand">VARI <span>BUSINESS</span></div>
+    <div class="sub">GESTIONE AZIENDALE · VARI SOLUZIONI</div>
+  </div>
+</header>
+
+<main>
+
+<section id="home" class="section active">
+<h1>Dashboard</h1>
+<p class="lead">Il tuo spazio operativo aziendale.</p>
+
+<div class="grid">
+<div class="card"><div class="label">Fatture</div><div class="value" id="kInvoices">0</div></div>
+<div class="card"><div class="label">Da incassare</div><div class="value green" id="kDue">€ 0</div></div>
+<div class="card"><div class="label">Incassato</div><div class="value" id="kPaid">€ 0</div></div>
+<div class="card"><div class="label">Clienti</div><div class="value" id="kClients">0</div></div>
+</div>
+
+<div class="card" style="margin-top:15px">
+<h2>Accesso rapido</h2>
+<button class="action" onclick="showPage('invoices')">＋ Registra fattura</button>
+<button class="action" onclick="showPage('clients')">＋ Aggiungi cliente</button>
+<button class="action" onclick="showPage('jobs')">＋ Nuovo intervento</button>
+</div>
+</section>
+
+<section id="clients" class="section">
+<h1>Clienti</h1>
+<div class="card">
+<form id="clientForm">
+<label>Nome azienda</label>
+<input id="clientName" required>
+<label>Referente</label>
+<input id="clientContact">
+<label>Telefono</label>
+<input id="clientPhone">
+<label>Email</label>
+<input id="clientEmail">
+<button class="action">Salva cliente</button>
+</form>
+</div>
+<div class="card" style="margin-top:12px">
+<h2>Elenco clienti</h2>
+<div id="clientList"></div>
+</div>
+</section>
+
+<section id="invoices" class="section">
+<h1>Fatture</h1>
+<div class="card">
+<form id="invoiceForm">
+<label>Cliente</label><input id="invClient" required>
+<label>Numero fattura</label><input id="invNumber">
+<label>Data</label><input id="invDate" type="date" required>
+<label>Descrizione</label><input id="invDesc">
+<label>Importo (€)</label><input id="invAmount" type="number" step=".01" min="0" required>
+<label>Stato</label>
+<select id="invStatus">
+<option value="due">Da incassare</option>
+<option value="paid">Incassata</option>
+</select>
+<button class="action">Salva fattura</button>
+</form>
+</div>
+<div class="card" style="margin-top:12px">
+<h2>Registro fatture</h2>
+<div id="invoiceList"></div>
+</div>
+</section>
+
+<section id="jobs" class="section">
+<h1>Interventi</h1>
+<div class="card">
+<form id="jobForm">
+<label>Cliente / punto vendita</label><input id="jobClient" required>
+<label>Descrizione lavoro</label><textarea id="jobDesc" required></textarea>
+<label>Data</label><input id="jobDate" type="date" required>
+<label>Stato</label>
+<select id="jobStatus">
+<option>Da programmare</option>
+<option>In corso</option>
+<option>Completato</option>
+</select>
+<button class="action">Salva intervento</button>
+</form>
+</div>
+<div class="card" style="margin-top:12px">
+<h2>Registro interventi</h2>
+<div id="jobList"></div>
+</div>
+</section>
+
+<section id="settings" class="section">
+<h1>Impostazioni</h1>
+<div class="card">
+<h2>Backup dati</h2>
+<p class="lead">Esporta una copia dei tuoi dati.</p>
+<button class="action" onclick="backup()">Esporta backup JSON</button>
+</div>
+</section>
+
+</main>
+
+<nav class="nav">
+<button class="active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
+<button onclick="showPage('clients',this)"><b>♙</b>Clienti</button>
+<button onclick="showPage('invoices',this)"><b>€</b>Fatture</button>
+<button onclick="showPage('jobs',this)"><b>▣</b>Lavori</button>
+<button onclick="showPage('settings',this)"><b>⚙</b>Altro</button>
+</nav>
+
+<script>
+const KEY="vari_business_data";
+let db={clients:[],invoices:[],jobs:[]};
+
+try{
+ const saved=localStorage.getItem(KEY);
+ if(saved)db=JSON.parse(saved);
+}catch(e){}
+
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function showPage(id,btn){
+ document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ else document.querySelectorAll(".nav button")[["home","clients","invoices","jobs","settings"].indexOf(id)].classList.add("active");
+ window.scrollTo(0,0);
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();}
+function removeItem(type,id){
+ if(confirm("Vuoi eliminare questa voce?")){
+  db[type]=db[type].filter(x=>x.id!==id);save();
+ }
+}
+function render(){
+ $("kInvoices").textContent=db.invoices.length;
+ $("kClients").textContent=db.clients.length;
+ $("kDue").textContent=money(db.invoices.filter(x=>x.status==="due").reduce((a,x)=>a+Number(x.amount),0));
+ $("kPaid").textContent=money(db.invoices.filter(x=>x.status==="paid").reduce((a,x)=>a+Number(x.amount),0));
+
+ $("clientList").innerHTML=db.clients.length?db.clients.map(x=>`
+ <div class="entry"><div><strong>${esc(x.name)}</strong><small>${esc(x.contact)} · ${esc(x.phone)}<br>${esc(x.email)}</small></div>
+ <button onclick="removeItem('clients','${x.id}')">×</button></div>`).join(""):'<div class="empty">Nessun cliente inserito.</div>';
+
+ $("invoiceList").innerHTML=db.invoices.length?db.invoices.slice().reverse().map(x=>`
+ <div class="entry"><div><strong>${esc(x.client)} · ${money(x.amount)}</strong><small>${esc(x.number)} · ${esc(x.date)}<br>${esc(x.desc)} · ${x.status==="paid"?"Incassata":"Da incassare"}</small></div>
+ <button onclick="removeItem('invoices','${x.id}')">×</button></div>`).join(""):'<div class="empty">Nessuna fattura.</div>';
+
+ $("jobList").innerHTML=db.jobs.length?db.jobs.slice().reverse().map(x=>`
+ <div class="entry"><div><strong>${esc(x.client)}</strong><small>${esc(x.date)} · ${esc(x.status)}<br>${esc(x.desc)}</small></div>
+ <button onclick="removeItem('jobs','${x.id}')">×</button></div>`).join(""):'<div class="empty">Nessun intervento.</div>';
+}
+$("clientForm").onsubmit=e=>{
+ e.preventDefault();
+ db.clients.push({id:crypto.randomUUID(),name:$("clientName").value,contact:$("clientContact").value,phone:$("clientPhone").value,email:$("clientEmail").value});
+ e.target.reset();save();alert("Cliente salvato");
+};
+$("invoiceForm").onsubmit=e=>{
+ e.preventDefault();
+ db.invoices.push({id:crypto.randomUUID(),client:$("invClient").value,number:$("invNumber").value,date:$("invDate").value,desc:$("invDesc").value,amount:$("invAmount").value,status:$("invStatus").value});
+ e.target.reset();save();alert("Fattura registrata");
+};
+$("jobForm").onsubmit=e=>{
+ e.preventDefault();
+ db.jobs.push({id:crypto.randomUUID(),client:$("jobClient").value,desc:$("jobDesc").value,date:$("jobDate").value,status:$("jobStatus").value});
+ e.target.reset();save();alert("Intervento salvato");
+};
+function backup(){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
+ a.download="vari-business-backup.json";a.click();
+}
+render();
+</script>
+</body>
+</html>
