@@ -1,187 +1,253 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="it">
 
 <head>
 
-<meta charset="UTF-8">
+<meta charset="utf-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#070b18">
 
 <title>VARI BUSINESS</title>
 
 <style>
 
-body{margin:0;font-family:-apple-system,Arial;background:#f1f4f8;color:#18233a}
+:root{
 
-header{background:#142743;color:white;padding:25px;font-weight:bold;font-size:24px}
+--bg:#070b18;
 
-nav{display:flex;overflow:auto;background:white}
+--panel:#121b2d;
 
-nav button{padding:15px;border:0;background:white;font-weight:bold}
+--green:#55f000;
 
-main{padding:15px}
+--white:#f5f7fb;
 
-.card{background:white;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+--muted:#9ba8bd;
 
-input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd3df;border-radius:8px;box-sizing:border-box}
+--line:#28344b
 
-button.primary{background:#2463a6;color:white;border:0;padding:13px;border-radius:9px;width:100%}
+}
 
-h2{font-size:19px}
+*{box-sizing:border-box}
 
-.hidden{display:none}
+body{
 
-.item{border-top:1px solid #ddd;padding:12px 0}
+margin:0;
+
+background:linear-gradient(#070b18,#0b1222);
+
+color:var(--white);
+
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+padding-bottom:90px
+
+}
+
+header{
+
+padding:18px;
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+background:#080d19;
+
+border-bottom:1px solid var(--line);
+
+position:sticky;
+
+top:0;
+
+z-index:5
+
+}
+
+.logo{
+
+width:68px;
+
+height:68px;
+
+object-fit:cover;
+
+border-radius:50%;
+
+border:2px solid var(--green)
+
+}
+
+.brand{font-size:21px;font-weight:850;letter-spacing:.6px}
+
+.brand span{color:var(--green)}
+
+.sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin-top:5px}
+
+main{padding:18px;max-width:760px;margin:auto}
+
+.section{display:none}
+
+.section.active{display:block}
+
+.eyebrow{font-size:11px;color:var(--green);letter-spacing:2px;font-weight:800;margin:8px 0 14px}
+
+h1{font-size:27px;margin:0 0 6px}
+
+.lead{color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+.card{
+
+background:linear-gradient(145deg,#141e32,#0f1728);
+
+border:1px solid #26334b;
+
+border-radius:18px;
+
+padding:17px
+
+}
+
+.full{grid-column:1/-1}
+
+.label{font-size:12px;color:var(--muted)}
+
+.value{font-size:25px;font-weight:800;margin-top:9px}
+
+.green{color:var(--green)}
+
+.nav{
+
+position:fixed;
+
+bottom:0;left:0;right:0;
+
+background:#0a1020f2;
+
+border-top:1px solid #28344a;
+
+display:flex;
+
+overflow-x:auto;
+
+padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+
+z-index:10
+
+}
+
+.nav button{
+
+flex:1;
+
+min-width:60px;
+
+border:0;
+
+background:none;
+
+color:#94a2b9;
+
+font-size:11px;
+
+padding:8px 2px
+
+}
+
+.nav b{display:block;font-size:19px;margin-bottom:4px}
+
+.nav button.active{color:var(--green)}
+
+h2{font-size:20px;margin:8px 0 16px}
+
+button.action{
+
+border:1px solid #39502b;
+
+background:#1a2a19;
+
+color:var(--green);
+
+border-radius:11px;
+
+padding:11px 13px;
+
+font-weight:700;
+
+margin:8px 0
+
+}
+
+input,select,textarea{
+
+width:100%;
+
+padding:12px;
+
+border-radius:11px;
+
+border:1px solid #2b3850;
+
+background:#080f1e;
+
+color:white;
+
+margin:6px 0 12px;
+
+font-size:16px
+
+}
+
+label{font-size:12px;color:var(--muted)}
+
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+.entry{
+
+padding:12px 0;
+
+border-top:1px solid var(--line);
+
+display:flex;
+
+justify-content:space-between;
+
+gap:10px
+
+}
+
+.entry strong{display:block}
+
+.entry small{color:var(--muted)}
+
+.empty{color:var(--muted);padding:15px 0}
+
+.danger{
+
+border-color:#713b43!important;
+
+color:#ff9b9b!important;
+
+background:#2b151d!important
+
+}
+
+.foot{text-align:center;color:#66758c;font-size:11px;margin:25px 0}
+
+@media(min-width:600px){
+
+.grid{grid-template-columns:repeat(4,1fr)}
+
+}
 
 </style>
 
 </head>
 
 <body>
-
-<header>VARI BUSINESS<br><small>Gestione aziendale</small></header>
-
-<nav>
-
-<button onclick="show('home')">Home</button>
-
-<button onclick="show('fatture')">Fatture</button>
-
-<button onclick="show('clienti')">Clienti</button>
-
-<button onclick="show('lavori')">Interventi</button>
-
-<button onclick="show('incassi')">Incassi</button>
-
-</nav>
-
-<main>
-
-<section id="home">
-
-<div class="card"><h2>Dashboard</h2>
-
-<p>Fatture registrate: <b id="nf">0</b></p>
-
-<p>Clienti: <b id="nc">0</b></p>
-
-<p>Interventi: <b id="nl">0</b></p>
-
-<p>Da incassare: <b id="tot">€ 0</b></p></div>
-
-<div class="card"><h2>VARI SOLUZIONI</h2>
-
-Gestione privata della tua attività.</div>
-
-</section>
-
-<section id="fatture" class="hidden">
-
-<div class="card"><h2>Nuova fattura</h2>
-
-<input id="fc" placeholder="Cliente">
-
-<input id="fn" placeholder="Numero fattura">
-
-<input id="fd" type="date">
-
-<input id="fa" type="number" step=".01" placeholder="Importo €">
-
-<input id="fs" type="date" placeholder="Scadenza">
-
-<select id="fst"><option>Da incassare</option><option>Incassata</option></select>
-
-<button class="primary" onclick="addF()">Salva fattura</button></div>
-
-<div class="card"><h2>Elenco fatture</h2><div id="lf"></div></div>
-
-</section>
-
-<section id="clienti" class="hidden">
-
-<div class="card"><h2>Nuovo cliente</h2>
-
-<input id="cn" placeholder="Ragione sociale">
-
-<input id="ce" placeholder="Email / PEC">
-
-<input id="ct" placeholder="Telefono">
-
-<textarea id="cno" placeholder="Note"></textarea>
-
-<button class="primary" onclick="addC()">Salva cliente</button></div>
-
-<div class="card"><h2>Rubrica</h2><div id="lc"></div></div>
-
-</section>
-
-<section id="lavori" class="hidden">
-
-<div class="card"><h2>Nuovo intervento</h2>
-
-<input id="ln" placeholder="Cliente">
-
-<input id="lp" placeholder="Punto vendita / indirizzo">
-
-<input id="ld" type="date">
-
-<textarea id="ldesc" placeholder="Descrizione intervento"></textarea>
-
-<select id="lst"><option>Da programmare</option><option>In corso</option><option>Completato</option></select>
-
-<button class="primary" onclick="addL()">Salva intervento</button></div>
-
-<div class="card"><h2>Interventi</h2><div id="ll"></div></div>
-
-</section>
-
-<section id="incassi" class="hidden">
-
-<div class="card"><h2>Situazione incassi</h2><p id="riassunto"></p></div>
-
-</section>
-
-</main>
-
-<script>
-
-let D=JSON.parse(localStorage.getItem('variBusiness')||'{"f":[],"c":[],"l":[]}');
-
-function save(){localStorage.setItem('variBusiness',JSON.stringify(D));render()}
-
-function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
-
-function euro(n){return Number(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR'})}
-
-function addF(){if(!fc.value||!fa.value)return alert('Inserisci cliente e importo');D.f.push({c:fc.value,n:fn.value,d:fd.value,a:+fa.value,s:fs.value,st:fst.value});fc.value=fn.value=fd.value=fa.value=fs.value='';save()}
-
-function addC(){if(!cn.value)return;D.c.push({n:cn.value,e:ce.value,t:ct.value,no:cno.value});cn.value=ce.value=ct.value=cno.value='';save()}
-
-function addL(){if(!ln.value||!ldesc.value)return;D.l.push({n:ln.value,p:lp.value,d:ld.value,desc:ldesc.value,st:lst.value});ln.value=lp.value=ld.value=ldesc.value='';save()}
-
-function render(){
-
-nf.textContent=D.f.length;nc.textContent=D.c.length;nl.textContent=D.l.length;
-
-let pending=D.f.filter(x=>x.st!=='Incassata').reduce((s,x)=>s+x.a,0);
-
-tot.textContent=euro(pending);
-
-lf.innerHTML=D.f.map(x=>`<div class="item"><b>${x.c}</b><br>Fattura ${x.n} · ${euro(x.a)}<br>Scadenza ${x.s||'—'}<br>${x.st}</div>`).join('');
-
-lc.innerHTML=D.c.map(x=>`<div class="item"><b>${x.n}</b><br>${x.e}<br>${x.t}<br>${x.no}</div>`).join('');
-
-ll.innerHTML=D.l.map(x=>`<div class="item"><b>${x.n}</b><br>${x.p}<br>${x.d}<br>${x.desc}<br>${x.st}</div>`).join('');
-
-riassunto.textContent='Totale registrato: '+euro(D.f.reduce((s,x)=>s+x.a,0))+' · Da incassare: '+euro(pending);
-
-}
-
-render();
-
-</script>
-
-</body>
-
-</html>
