@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -5,122 +6,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b18">
 <title>VARI BUSINESS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --bg:#070b18;
-  --panel:#121b2d;
-  --green:#55f000;
-  --white:#f5f7fb;
-  --muted:#9ba8bd;
-  --line:#28344b;
+:root{
+--bg:#070b18;--panel:#121b2d;--green:#55f000;
+--white:#f5f7fb;--muted:#9ba8bd;--line:#28344b
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:linear-gradient(#070b18,#0b1222);
-  color:var(--white);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding-bottom:95px;
-}
-header{
-  padding:16px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  background:#080d19;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:5;
-}
-.logo{
-  width:65px;height:65px;
-  object-fit:contain;
-  border-radius:50%;
-  border:2px solid var(--green);
-}
-.brand{font-size:21px;font-weight:850}
-.brand span{color:var(--green)}
+body{margin:0;background:linear-gradient(#070b18,#0b1222);
+color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+padding-bottom:100px}
+header{padding:16px;display:flex;align-items:center;gap:14px;
+background:#080d19;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{width:60px;height:60px;object-fit:contain;border-radius:50%;border:2px solid var(--green)}
+.brand{font-size:21px;font-weight:850}.brand span{color:var(--green)}
 .sub{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:5px}
 main{padding:18px;max-width:780px;margin:auto}
-.section{display:none}
-.section.active{display:block}
-h1{font-size:27px;margin:0 0 8px}
-h2{font-size:20px}
+.section{display:none}.section.active{display:block}
+h1{font-size:27px;margin:0 0 8px}h2{font-size:20px}
 .lead{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{
-  background:linear-gradient(145deg,#141e32,#0f1728);
-  border:1px solid #26334b;
-  border-radius:18px;
-  padding:17px;
-}
+.card{background:linear-gradient(145deg,#141e32,#0f1728);
+border:1px solid #26334b;border-radius:18px;padding:17px}
 .label{font-size:12px;color:var(--muted)}
 .value{font-size:24px;font-weight:800;margin-top:9px}
 .green{color:var(--green)}
-.nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#0a1020;
-  border-top:1px solid #28344a;
-  display:flex;
-  padding:8px 3px calc(8px + env(safe-area-inset-bottom));
-}
-.nav button{
-  flex:1;min-width:0;border:0;background:none;
-  color:#94a2b9;font-size:10px;padding:8px 2px;
-}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a1020;
+border-top:1px solid #28344a;display:flex;overflow-x:auto;
+padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.nav button{flex:1;min-width:58px;border:0;background:none;color:#94a2b9;
+font-size:10px;padding:8px 2px}
 .nav b{display:block;font-size:18px;margin-bottom:4px}
 .nav button.active{color:var(--green)}
-button.action{
-  border:1px solid #39502b;background:#1a2a19;
-  color:var(--green);border-radius:11px;
-  padding:12px;font-weight:700;margin:7px 0;
-}
-input,select,textarea{
-  width:100%;padding:12px;border-radius:11px;
-  border:1px solid #2b3850;background:#080f1e;
-  color:white;margin:6px 0 12px;font-size:16px;
-}
+button.action{border:1px solid #39502b;background:#1a2a19;color:var(--green);
+border-radius:11px;padding:12px;font-weight:700;margin:7px 0;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;
+border:1px solid #2b3850;background:#080f1e;color:white;margin:6px 0 12px;font-size:16px}
 label{font-size:12px;color:var(--muted)}
-.entry{
-  padding:12px 0;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;gap:10px;
-}
-.entry small{display:block;color:var(--muted);margin-top:5px}
+.entry{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.entry small{display:block;color:var(--muted);margin-top:5px;line-height:1.6}
 .empty{color:var(--muted);padding:12px 0}
+#loginScreen{max-width:500px;margin:40px auto;padding:18px}
+.status{padding:10px;border-radius:10px;background:#172238;margin:10px 0;color:#dbe5f5}
+.bad{color:#ff8585}.good{color:var(--green)}
+.req{margin:12px 0}
+.hidden{display:none!important}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <img class="logo" src="logo.jpeg.PNG" alt="Logo VARI SOLUZIONI">
-  <div>
-    <div class="brand">VARI <span>BUSINESS</span></div>
-    <div class="sub">GESTIONE AZIENDALE · VARI SOLUZIONI</div>
-  </div>
+<img class="logo" src="logo.jpeg.PNG" alt="Logo VARI SOLUZIONI">
+<div>
+<div class="brand">VARI <span>BUSINESS</span></div>
+<div class="sub">GESTIONE AZIENDALE · VARI SOLUZIONI</div>
+</div>
 </header>
 
+<div id="loginScreen">
+<div class="card">
+<h1>Accesso amministratore</h1>
+<p class="lead">Accedi con il tuo account autorizzato.</p>
+<form id="loginForm">
+<label>Email</label>
+<input id="loginEmail" type="email" autocomplete="username" required>
+<label>Password</label>
+<input id="loginPassword" type="password" autocomplete="current-password" required>
+<button class="action" type="submit">Accedi</button>
+</form>
+<div id="loginMessage" class="status"></div>
+</div>
+</div>
+
+<div id="app" class="hidden">
 <main>
 
 <section id="home" class="section active">
 <h1>Dashboard</h1>
 <p class="lead">Il tuo spazio operativo aziendale.</p>
-
 <div class="grid">
 <div class="card"><div class="label">Fatture</div><div class="value" id="kInvoices">0</div></div>
 <div class="card"><div class="label">Da incassare</div><div class="value green" id="kDue">€ 0</div></div>
 <div class="card"><div class="label">Incassato</div><div class="value" id="kPaid">€ 0</div></div>
 <div class="card"><div class="label">Clienti</div><div class="value" id="kClients">0</div></div>
 </div>
-
 <div class="card" style="margin-top:15px">
 <h2>Accesso rapido</h2>
 <button class="action" onclick="showPage('invoices')">＋ Registra fattura</button>
 <button class="action" onclick="showPage('clients')">＋ Aggiungi cliente</button>
 <button class="action" onclick="showPage('jobs')">＋ Nuovo intervento</button>
+<button class="action" onclick="showPage('requests')">📥 Richieste clienti</button>
 </div>
 </section>
 
@@ -128,21 +105,14 @@ label{font-size:12px;color:var(--muted)}
 <h1>Clienti</h1>
 <div class="card">
 <form id="clientForm">
-<label>Nome azienda</label>
-<input id="clientName" required>
-<label>Referente</label>
-<input id="clientContact">
-<label>Telefono</label>
-<input id="clientPhone">
-<label>Email</label>
-<input id="clientEmail">
+<label>Nome azienda</label><input id="clientName" required>
+<label>Referente</label><input id="clientContact">
+<label>Telefono</label><input id="clientPhone">
+<label>Email</label><input id="clientEmail">
 <button class="action">Salva cliente</button>
 </form>
 </div>
-<div class="card" style="margin-top:12px">
-<h2>Elenco clienti</h2>
-<div id="clientList"></div>
-</div>
+<div class="card" style="margin-top:12px"><h2>Elenco clienti</h2><div id="clientList"></div></div>
 </section>
 
 <section id="invoices" class="section">
@@ -155,17 +125,11 @@ label{font-size:12px;color:var(--muted)}
 <label>Descrizione</label><input id="invDesc">
 <label>Importo (€)</label><input id="invAmount" type="number" step=".01" min="0" required>
 <label>Stato</label>
-<select id="invStatus">
-<option value="due">Da incassare</option>
-<option value="paid">Incassata</option>
-</select>
+<select id="invStatus"><option value="due">Da incassare</option><option value="paid">Incassata</option></select>
 <button class="action">Salva fattura</button>
 </form>
 </div>
-<div class="card" style="margin-top:12px">
-<h2>Registro fatture</h2>
-<div id="invoiceList"></div>
-</div>
+<div class="card" style="margin-top:12px"><h2>Registro fatture</h2><div id="invoiceList"></div></div>
 </section>
 
 <section id="jobs" class="section">
@@ -176,17 +140,20 @@ label{font-size:12px;color:var(--muted)}
 <label>Descrizione lavoro</label><textarea id="jobDesc" required></textarea>
 <label>Data</label><input id="jobDate" type="date" required>
 <label>Stato</label>
-<select id="jobStatus">
-<option>Da programmare</option>
-<option>In corso</option>
-<option>Completato</option>
-</select>
+<select id="jobStatus"><option>Da programmare</option><option>In corso</option><option>Completato</option></select>
 <button class="action">Salva intervento</button>
 </form>
 </div>
-<div class="card" style="margin-top:12px">
-<h2>Registro interventi</h2>
-<div id="jobList"></div>
+<div class="card" style="margin-top:12px"><h2>Registro interventi</h2><div id="jobList"></div></div>
+</section>
+
+<section id="requests" class="section">
+<h1>Richieste clienti</h1>
+<p class="lead">Segnalazioni ricevute dal portale VARI MANUTENZIONI.</p>
+<div class="card">
+<button class="action" onclick="loadRequests()">↻ Aggiorna richieste</button>
+<div id="requestMessage" class="status">Caricamento richieste…</div>
+<div id="requestList"></div>
 </div>
 </section>
 
@@ -194,11 +161,14 @@ label{font-size:12px;color:var(--muted)}
 <h1>Impostazioni</h1>
 <div class="card">
 <h2>Backup dati</h2>
-<p class="lead">Esporta una copia dei tuoi dati.</p>
+<p class="lead">Esporta una copia dei tuoi dati locali.</p>
 <button class="action" onclick="backup()">Esporta backup JSON</button>
 </div>
+<div class="card" style="margin-top:12px">
+<h2>Account</h2><div id="accountEmail"></div>
+<button class="action" onclick="logout()">Esci dall'account</button>
+</div>
 </section>
-
 </main>
 
 <nav class="nav">
@@ -206,35 +176,48 @@ label{font-size:12px;color:var(--muted)}
 <button onclick="showPage('clients',this)"><b>♙</b>Clienti</button>
 <button onclick="showPage('invoices',this)"><b>€</b>Fatture</button>
 <button onclick="showPage('jobs',this)"><b>▣</b>Lavori</button>
+<button onclick="showPage('requests',this)"><b>📥</b>Richieste</button>
 <button onclick="showPage('settings',this)"><b>⚙</b>Altro</button>
 </nav>
+</div>
 
 <script>
+const SUPABASE_URL="https://gvoreomdddknnefdgfjq.supabase.co";
+const SUPABASE_KEY="sb_publishable_cwxBUJltD3UDtxTObmzRQQ_aUJ2DQu2";
+const ADMIN_UID="979e6561-ef20-4a69-a1e9-a27ce2abcdc8";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const KEY="vari_business_data";
 let db={clients:[],invoices:[],jobs:[]};
-
 try{
  const saved=localStorage.getItem(KEY);
- if(saved)db=JSON.parse(saved);
+ if(saved){const parsed=JSON.parse(saved);db={...db,...parsed};}
 }catch(e){}
 
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(Number(n)||0);
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function showPage(id,btn){
  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(btn)btn.classList.add("active");
- else document.querySelectorAll(".nav button")[["home","clients","invoices","jobs","settings"].indexOf(id)].classList.add("active");
+ else{
+  const ids=["home","clients","invoices","jobs","requests","settings"];
+  const index=ids.indexOf(id);
+  if(index>=0)document.querySelectorAll(".nav button")[index].classList.add("active");
+ }
  window.scrollTo(0,0);
 }
+
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render();}
+
 function removeItem(type,id){
  if(confirm("Vuoi eliminare questa voce?")){
   db[type]=db[type].filter(x=>x.id!==id);save();
  }
 }
+
 function render(){
  $("kInvoices").textContent=db.invoices.length;
  $("kClients").textContent=db.clients.length;
@@ -243,16 +226,17 @@ function render(){
 
  $("clientList").innerHTML=db.clients.length?db.clients.map(x=>`
  <div class="entry"><div><strong>${esc(x.name)}</strong><small>${esc(x.contact)} · ${esc(x.phone)}<br>${esc(x.email)}</small></div>
- <button onclick="removeItem('clients','${x.id}')">×</button></div>`).join(""):'<div class="empty">Nessun cliente inserito.</div>';
+ <button onclick="removeItem('clients','${esc(x.id)}')">×</button></div>`).join(""):'<div class="empty">Nessun cliente inserito.</div>';
 
  $("invoiceList").innerHTML=db.invoices.length?db.invoices.slice().reverse().map(x=>`
  <div class="entry"><div><strong>${esc(x.client)} · ${money(x.amount)}</strong><small>${esc(x.number)} · ${esc(x.date)}<br>${esc(x.desc)} · ${x.status==="paid"?"Incassata":"Da incassare"}</small></div>
- <button onclick="removeItem('invoices','${x.id}')">×</button></div>`).join(""):'<div class="empty">Nessuna fattura.</div>';
+ <button onclick="removeItem('invoices','${esc(x.id)}')">×</button></div>`).join(""):'<div class="empty">Nessuna fattura.</div>';
 
  $("jobList").innerHTML=db.jobs.length?db.jobs.slice().reverse().map(x=>`
  <div class="entry"><div><strong>${esc(x.client)}</strong><small>${esc(x.date)} · ${esc(x.status)}<br>${esc(x.desc)}</small></div>
- <button onclick="removeItem('jobs','${x.id}')">×</button></div>`).join(""):'<div class="empty">Nessun intervento.</div>';
+ <button onclick="removeItem('jobs','${esc(x.id)}')">×</button></div>`).join(""):'<div class="empty">Nessun intervento.</div>';
 }
+
 $("clientForm").onsubmit=e=>{
  e.preventDefault();
  db.clients.push({id:crypto.randomUUID(),name:$("clientName").value,contact:$("clientContact").value,phone:$("clientPhone").value,email:$("clientEmail").value});
@@ -268,12 +252,126 @@ $("jobForm").onsubmit=e=>{
  db.jobs.push({id:crypto.randomUUID(),client:$("jobClient").value,desc:$("jobDesc").value,date:$("jobDate").value,status:$("jobStatus").value});
  e.target.reset();save();alert("Intervento salvato");
 };
+
 function backup(){
  const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));
  a.download="vari-business-backup.json";a.click();
 }
+
+let currentUser=null;
+
+async function verifyAdmin(user){
+ const {data,error}=await supabaseClient.from("admin_users")
+ .select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error)throw error;
+ return !!data && data.user_id===ADMIN_UID;
+}
+
+async function openApp(user){
+ currentUser=user;
+ $("loginScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("accountEmail").textContent=user.email||"Account amministratore";
+ render();
+ await loadRequests();
+}
+
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ $("loginMessage").textContent="Accesso in corso…";
+ const {data,error}=await supabaseClient.auth.signInWithPassword({
+  email:$("loginEmail").value.trim(),
+  password:$("loginPassword").value
+ });
+ if(error){
+  $("loginMessage").textContent="Errore accesso: "+error.message;
+  return;
+ }
+ try{
+  const allowed=await verifyAdmin(data.user);
+  if(!allowed){
+   await supabaseClient.auth.signOut();
+   $("loginMessage").textContent="Account non autorizzato come amministratore.";
+   return;
+  }
+  $("loginMessage").textContent="";
+  await openApp(data.user);
+ }catch(err){
+  await supabaseClient.auth.signOut();
+  $("loginMessage").textContent="Errore verifica amministratore: "+err.message;
+ }
+};
+
+async function loadRequests(){
+ $("requestMessage").textContent="Caricamento segnalazioni…";
+ $("requestList").innerHTML="";
+ const {data,error}=await supabaseClient.from("richieste_clienti")
+ .select("*").order("created_at",{ascending:false});
+ if(error){
+  $("requestMessage").textContent="Errore lettura richieste: "+error.message+
+  ". Verifica le policy RLS della tabella.";
+  return;
+ }
+ $("requestMessage").textContent="Richieste trovate: "+(data?.length||0);
+ if(!data||!data.length){
+  $("requestList").innerHTML='<div class="empty">Nessuna richiesta presente.</div>';
+  return;
+ }
+ $("requestList").innerHTML=data.map((r,i)=>{
+  const id=r.id;
+  const site=r.punto_vendita||r.nome_punto_vendita||r.punto_vendita_id||r.sede||"Punto vendita";
+  const category=r.categoria||r.tipo||"";
+  const priority=r.priorita||r.priority||"";
+  const description=r.descrizione||r.description||r.messaggio||"";
+  const date=r.created_at?new Date(r.created_at).toLocaleString("it-IT"):"";
+  const status=r.stato||r.status||"Ricevuta";
+  return `<div class="card req">
+   <strong>${esc(site)}</strong>
+   <small>${esc(category)} · ${esc(priority)}<br>${esc(date)}</small>
+   <p>${esc(description)}</p>
+   <label>Stato richiesta</label>
+   <select id="reqstatus${i}">
+    ${["Ricevuta","In lavorazione","Completata","Chiusa"].map(s=>`<option ${String(status).toLowerCase()===s.toLowerCase()?"selected":""}>${s}</option>`).join("")}
+   </select>
+   <button class="action" onclick="updateRequest('${esc(id)}','reqstatus${i}')">Aggiorna stato</button>
+   </div>`;
+ }).join("");
+}
+
+async function updateRequest(id,selectId){
+ const newStatus=$(selectId).value;
+ const {error}=await supabaseClient.from("richieste_clienti")
+ .update({stato:newStatus}).eq("id",id);
+ if(error){
+  alert("Aggiornamento non riuscito: "+error.message+
+  "\nVerifica che la tabella abbia la colonna 'stato' e una policy UPDATE.");
+  return;
+ }
+ alert("Stato aggiornato.");
+ await loadRequests();
+}
+
+async function logout(){
+ await supabaseClient.auth.signOut();
+ currentUser=null;
+ $("app").classList.add("hidden");
+ $("loginScreen").classList.remove("hidden");
+ $("loginPassword").value="";
+ $("loginMessage").textContent="Sessione terminata.";
+}
+
+async function init(){
+ const {data}=await supabaseClient.auth.getSession();
+ if(data.session?.user){
+  try{
+   if(await verifyAdmin(data.session.user))await openApp(data.session.user);
+   else await supabaseClient.auth.signOut();
+  }catch(e){console.error(e);}
+ }
+}
 render();
+init();
 </script>
 </body>
 </html>
