@@ -1,0 +1,15 @@
+{
+  "name": "VARI BUSINESS",
+  "short_name": "VARI BUSINESS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
+  "icons": [
+    {
+      "src": "logo.jpeg.PNG",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
